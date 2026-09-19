@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "Pivaldi Push Notifications",
+    "description": "API для отправки push-уведомлений и просмотра ленты в приложении PIVALDI.\n\nПеред отправкой:\n1. Загрузите картинку/видео в public_html/public/ на Beget\n2. Укажите ADMIN_PUSH_SECRET из .env на VPS\n3. В data указывайте только имя файла (не полный URL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.pivaldi.ru/api"
+    },
+    {
+      "key": "adminSecret",
+      "value": "PASTE_ADMIN_PUSH_SECRET_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Push",
+      "item": [
+        {
+          "name": "Broadcast — text only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-admin-secret",
+                "value": "{{adminSecret}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Новости PIVALDI\",\n  \"body\": \"Текст уведомления для пользователей\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/push/broadcast",
+            "description": "Создаёт запись в ленте Notification и отправляет push на все зарегистрированные устройства.\n\nТребует заголовок x-admin-secret = ADMIN_PUSH_SECRET из .env на сервере."
+          }
+        },
+        {
+          "name": "Broadcast — with image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-admin-secret",
+                "value": "{{adminSecret}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Новости PIVALDI\",\n  \"body\": \"Текст под картинкой\",\n  \"data\": {\n    \"images\": [\"your-image.jpg\"]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/push/broadcast",
+            "description": "Файл your-image.jpg должен уже лежать в https://pivaldi.ru/public/your-image.jpg"
+          }
+        },
+        {
+          "name": "Broadcast — with video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-admin-secret",
+                "value": "{{adminSecret}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Новости PIVALDI\",\n  \"body\": \"Текст под видео\",\n  \"data\": {\n    \"video\": \"your-video.mp4\",\n    \"videoOrientation\": \"vertical\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/push/broadcast",
+            "description": "Файл your-video.mp4 должен уже лежать в https://pivaldi.ru/public/your-video.mp4\n\nvideoOrientation: vertical | horizontal"
+          }
+        },
+        {
+          "name": "Get feed (push/all)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/push/all?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["push", "all"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Лента уведомлений, которую читает приложение. Секрет не нужен."
+          }
+        }
+      ]
+    }
+  ]
+}

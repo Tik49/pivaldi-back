@@ -1,0 +1,128 @@
+{
+  "statusCode": 200,
+  "message": "Success",
+  "data": [
+    {
+      "id": 9,
+      "name": "пиво",
+      "photo": "https://pivaldi.online/public/833dc3b2-93f4-4710-8dbd-e701cbbf19fc.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-05-20T21:32:22.068Z",
+      "createdAt": "2026-05-20T21:32:22.069Z",
+      "isBar": false,
+      "order": 1
+    },
+    {
+      "id": 25,
+      "name": "бар",
+      "photo": "https://pivaldi.online/public/4bab8a84-312d-4fe7-94e8-04b6afe59ca0.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-16T17:21:08.147Z",
+      "createdAt": "2026-06-16T17:21:08.148Z",
+      "isBar": true,
+      "order": 2
+    },
+    {
+      "id": 26,
+      "name": "лето в PIVALDI",
+      "photo": "https://pivaldi.online/public/fedd47f9-e091-409e-89ee-9bd089662234.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-27T19:54:37.879Z",
+      "createdAt": "2026-06-16T17:21:35.308Z",
+      "isBar": false,
+      "order": 3
+    },
+    {
+      "id": 3,
+      "name": "акции",
+      "photo": "https://pivaldi.online/public/946e13c6-d222-4ca6-87cc-c14fea693a08.jpg",
+      "comment": "В продаже с понедельника по пятницу до 18.00 кроме праздничных дней",
+      "type": "FRANCHISE",
+      "updatedAt": "2026-07-19T16:03:18.845Z",
+      "createdAt": "2026-05-19T18:20:20.729Z",
+      "isBar": false,
+      "order": 4
+    },
+    {
+      "id": 27,
+      "name": "горячие блюда и закуски",
+      "photo": "https://pivaldi.online/public/14c52b8b-1d46-4a94-b1ad-458f994f011e.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-16T17:22:01.372Z",
+      "createdAt": "2026-06-16T17:21:55.744Z",
+      "isBar": false,
+      "order": 5
+    },
+    {
+      "id": 4,
+      "name": "бургеры",
+      "photo": "https://pivaldi.online/public/61212bcd-8ad7-4749-ac70-9706cbe8f69a.webp",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-16T17:18:46.590Z",
+      "createdAt": "2026-05-19T18:53:48.855Z",
+      "isBar": false,
+      "order": 6
+    },
+    {
+      "id": 28,
+      "name": "супы",
+      "photo": "https://pivaldi.online/public/f1e7e0fd-0acb-4e47-9a25-f8d7f37424a4.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-16T17:22:10.884Z",
+      "createdAt": "2026-06-16T17:22:10.885Z",
+      "isBar": false,
+      "order": 7
+    },
+    {
+      "id": 29,
+      "name": "пицца",
+      "photo": "https://pivaldi.online/public/3e6ec7f8-9b9e-4d9e-b3af-59732145ca11.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-16T17:22:20.346Z",
+      "createdAt": "2026-06-16T17:22:20.347Z",
+      "isBar": false,
+      "order": 8
+    },
+    {
+      "id": 30,
+      "name": "роллы",
+      "photo": "https://pivaldi.online/public/1676136b-379c-4384-ac00-a4445d18aa30.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-16T17:22:31.691Z",
+      "createdAt": "2026-06-16T17:22:31.691Z",
+      "isBar": false,
+      "order": 9
+    },
+    {
+      "id": 31,
+      "name": "салаты и закуски",
+      "photo": "https://pivaldi.online/public/38db6b7e-214d-4b66-aef4-334da23d3ebf.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-07-19T16:05:16.828Z",
+      "createdAt": "2026-06-16T17:22:53.041Z",
+      "isBar": false,
+      "order": 10
+    },
+    {
+      "id": 32,
+      "name": "десерты",
+      "photo": "https://pivaldi.online/public/cfa832b3-a780-4bff-8429-82ada854d99e.jpg",
+      "comment": null,
+      "type": "FRANCHISE",
+      "updatedAt": "2026-06-16T17:23:01.035Z",
+      "createdAt": "2026-06-16T17:23:01.035Z",
+      "isBar": false,
+      "order": 11
+    }
+  ],
+  "timestamp": "2026-09-10T17:57:15.562Z"
+}

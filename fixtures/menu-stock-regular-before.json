@@ -1,0 +1,29 @@
+{
+  "statusCode": 200,
+  "message": "Success",
+  "data": [
+    {
+      "id": 344,
+      "categoryId": 2,
+      "name": "Пшеничное Легкое.",
+      "photo": "https://pivaldi.online/public/20ceb2ba-5819-4143-90dd-9928ff133784.jpg",
+      "comment": "Дневное 0,5 л",
+      "price": 150,
+      "updatedAt": "2026-06-27T19:44:51.713Z",
+      "createdAt": "2026-06-27T19:30:59.310Z",
+      "order": 1
+    },
+    {
+      "id": 345,
+      "categoryId": 2,
+      "name": "Пшеничное Легкое.",
+      "photo": "https://pivaldi.online/public/7bce9ccc-d930-40fa-b6f8-a90471e5a01f.jpg",
+      "comment": "Дневное 1 л",
+      "price": 300,
+      "updatedAt": "2026-06-27T19:44:55.117Z",
+      "createdAt": "2026-06-27T19:31:20.373Z",
+      "order": 2
+    }
+  ],
+  "timestamp": "2026-09-10T17:58:45.036Z"
+}

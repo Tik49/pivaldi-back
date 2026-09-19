@@ -1,0 +1,216 @@
+{
+  "statusCode": 200,
+  "message": "Success",
+  "data": [
+    {
+      "id": 5,
+      "name": "пиво",
+      "photo": "https://pivaldi.online/public/431856af-68bf-41ea-b15d-4958de0ea81c.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-06T13:36:50.275Z",
+      "createdAt": "2026-05-20T20:03:57.494Z",
+      "isBar": false,
+      "order": 1
+    },
+    {
+      "id": 13,
+      "name": "бар",
+      "photo": "https://pivaldi.online/public/380ed71b-9225-4106-adcd-9d8521bacf7c.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-06T13:36:58.693Z",
+      "createdAt": "2026-05-24T12:33:57.687Z",
+      "isBar": true,
+      "order": 2
+    },
+    {
+      "id": 1,
+      "name": "спец блюда",
+      "photo": "https://pivaldi.online/public/69e3ba67-56c9-47fe-a829-e4ffe1aba016.jpg",
+      "comment": "В продаже в PIVALDI Юрлово/Одинцово/Мытищи с понедельника по четверг (кроме праздничных и предпраздничный дней)",
+      "type": "REGULAR",
+      "updatedAt": "2026-06-27T22:16:19.002Z",
+      "createdAt": "2026-05-19T18:16:31.768Z",
+      "isBar": false,
+      "order": 3
+    },
+    {
+      "id": 2,
+      "name": "акции",
+      "photo": "https://pivaldi.online/public/bdc025ce-3022-4e01-9a55-28940725b5e6.webp",
+      "comment": "В продаже с понедельника по пятницу до 18.00 (кроме праздничных дней)",
+      "type": "REGULAR",
+      "updatedAt": "2026-07-19T15:43:50.555Z",
+      "createdAt": "2026-05-19T18:17:23.039Z",
+      "isBar": false,
+      "order": 4
+    },
+    {
+      "id": 14,
+      "name": "лето в PIVALDI",
+      "photo": "https://pivaldi.online/public/df2d6412-49bb-41cd-8fe7-d3fd17a83167.webp",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-27T18:23:48.175Z",
+      "createdAt": "2026-06-15T17:19:36.568Z",
+      "isBar": false,
+      "order": 4
+    },
+    {
+      "id": 8,
+      "name": "горячие блюда",
+      "photo": "https://pivaldi.online/public/b0dd0d63-4423-49b9-8d6a-a3b0a0829381.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-27T19:56:12.440Z",
+      "createdAt": "2026-05-20T21:29:46.645Z",
+      "isBar": false,
+      "order": 6
+    },
+    {
+      "id": 10,
+      "name": "горячие закуски",
+      "photo": "https://pivaldi.online/public/f0827df5-8f8b-44f1-b509-e655bdd6311b.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-06T13:37:37.899Z",
+      "createdAt": "2026-05-20T21:44:30.384Z",
+      "isBar": false,
+      "order": 7
+    },
+    {
+      "id": 11,
+      "name": "супы",
+      "photo": "https://pivaldi.online/public/5e06d8eb-2704-47ce-8e5a-075e9ef84349.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-29T19:14:53.926Z",
+      "createdAt": "2026-05-20T22:02:41.127Z",
+      "isBar": false,
+      "order": 8
+    },
+    {
+      "id": 12,
+      "name": "пасты и удоны",
+      "photo": "https://pivaldi.online/public/534e25e4-822d-43a0-afd8-4f578236b7b3.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-06T13:37:53.949Z",
+      "createdAt": "2026-05-20T22:09:33.603Z",
+      "isBar": false,
+      "order": 9
+    },
+    {
+      "id": 15,
+      "name": "блюда на углях",
+      "photo": "https://pivaldi.online/public/a62d7bb5-8a40-42f7-988f-78d513e7faa7.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-15T18:39:08.014Z",
+      "createdAt": "2026-06-15T18:39:08.018Z",
+      "isBar": false,
+      "order": 10
+    },
+    {
+      "id": 16,
+      "name": "мясной гриль",
+      "photo": "https://pivaldi.online/public/98b4147b-c404-4429-96df-4f6710077c79.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-15T18:39:29.785Z",
+      "createdAt": "2026-06-15T18:39:29.786Z",
+      "isBar": false,
+      "order": 11
+    },
+    {
+      "id": 17,
+      "name": "бургеры",
+      "photo": "https://pivaldi.online/public/58358ecc-e3bd-49af-bb87-e0ef7453cc2a.webp",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-15T18:39:48.284Z",
+      "createdAt": "2026-06-15T18:39:48.284Z",
+      "isBar": false,
+      "order": 12
+    },
+    {
+      "id": 18,
+      "name": "пицца",
+      "photo": "https://pivaldi.online/public/44501cd0-2ba2-41e3-85ba-5fb53649dde8.webp",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-16T16:21:19.174Z",
+      "createdAt": "2026-06-16T16:21:19.174Z",
+      "isBar": false,
+      "order": 13
+    },
+    {
+      "id": 19,
+      "name": "роллы",
+      "photo": "https://pivaldi.online/public/2ac3f259-6187-4a7d-815a-6dc0771bd541.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-16T16:21:32.881Z",
+      "createdAt": "2026-06-16T16:21:32.882Z",
+      "isBar": false,
+      "order": 14
+    },
+    {
+      "id": 20,
+      "name": "холодные закуски",
+      "photo": "https://pivaldi.online/public/fe99f85a-a749-43c9-8098-27652c697467.webp",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-16T16:21:48.585Z",
+      "createdAt": "2026-06-16T16:21:48.586Z",
+      "isBar": false,
+      "order": 15
+    },
+    {
+      "id": 21,
+      "name": "салаты",
+      "photo": "https://pivaldi.online/public/4c65852a-c246-4f7e-a331-f7f77bf17ec6.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-16T16:21:58.210Z",
+      "createdAt": "2026-06-16T16:21:58.211Z",
+      "isBar": false,
+      "order": 16
+    },
+    {
+      "id": 22,
+      "name": "десерты",
+      "photo": "https://pivaldi.online/public/baf23dee-a745-4e20-8fec-55d47e84390c.webp",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-16T17:08:30.781Z",
+      "createdAt": "2026-06-16T17:08:30.782Z",
+      "isBar": false,
+      "order": 17
+    },
+    {
+      "id": 23,
+      "name": "кальяны",
+      "photo": "https://pivaldi.online/public/82d8b2ad-27d4-414e-96ae-76f289212ac4.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-16T17:08:43.250Z",
+      "createdAt": "2026-06-16T17:08:43.250Z",
+      "isBar": true,
+      "order": 18
+    },
+    {
+      "id": 24,
+      "name": "детское меню",
+      "photo": "https://pivaldi.online/public/575511fb-1af5-4b6d-a0d5-65055cc7a9e0.jpg",
+      "comment": null,
+      "type": "REGULAR",
+      "updatedAt": "2026-06-16T17:08:54.138Z",
+      "createdAt": "2026-06-16T17:08:54.138Z",
+      "isBar": false,
+      "order": 19
+    }
+  ],
+  "timestamp": "2026-09-10T17:53:52.855Z"
+}
