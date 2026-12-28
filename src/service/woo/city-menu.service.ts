@@ -92,7 +92,8 @@ export class CityMenuService {
       categoryId,
       name: this.cleanText(item.name) ?? '',
       photo: item.images[0]?.src ?? null,
-      comment: this.cleanText(item.short_description),
+      // comment: this.cleanText(item.short_description),
+      comment: null,
       price:
         Number(item.prices.price) / 10 ** item.prices.currency_minor_unit || 0,
       order,
