@@ -7,6 +7,15 @@ export const wooTermIds = {
     stock: 69,  // Акции → /menu/stock/*
 }
 
+/** PIVALDI CITY menu source; idOffset keeps its category ids apart from pivaldi.ru ones */
+export const cityMenu = {
+    siteUrl: 'https://pivaldi.city',
+    idOffset: 1_000_000,
+    barCategoryId: 89,
+    stockCategoryId: 108,
+    barLayoutId: 14883,
+} as const
+
 /** WP front page: https://pivaldi.ru/ (Главная) */
 export const wooHomePageId = 7651
 
