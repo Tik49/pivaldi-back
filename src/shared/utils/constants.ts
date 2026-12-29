@@ -22,6 +22,9 @@ export const wooHomePageId = 7651
 /** WP page: https://pivaldi.ru/3d-tur-adresa-kontakty/ */
 export const wooContactsPageId = 17463
 
+/** WP page: https://pivaldi.ru/bronirovanie/ */
+export const wooBookingPageId = 17447
+
 /** WP cms_block IDs for https://pivaldi.ru/afisha/ by Nest restaurantId */
 export const wooAfficheBlockIds: Record<number, number> = {
     1: 18785, // Юрлово
