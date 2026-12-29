@@ -6,6 +6,7 @@ import {
   wooDeliveryLogos,
 } from 'src/shared/utils/constants';
 import {
+  WpBookingEntry,
   WpContactEntry,
   WooRestoContactsService,
 } from '../woo/woo-resto-contacts.service';
@@ -22,6 +23,8 @@ type RestoRow = {
   createdAt: Date | string;
   order: number;
 };
+
+type Restoplace = { key: string; name: string };
 
 type DeliveryRow = {
   id: number;
@@ -54,7 +57,7 @@ export class MysqlRestoService {
   ) {}
 
   async findAll() {
-    const [restos, deliveries, workTime, wpContacts] = await Promise.all([
+    const [restos, deliveries, workTime, wpContacts, wpBookings] = await Promise.all([
       this.mysql.query<RestoRow[]>(
         `SELECT id, name, address, phone, isFranchise, restoplace, tour3d, updatedAt, createdAt, \`order\`
          FROM Restaurant
@@ -67,6 +70,7 @@ export class MysqlRestoService {
         `SELECT id, day, openTime, closeTime, isClosed, type, updatedAt, createdAt FROM WorkingHour`,
       ),
       this.wooContacts.loadContacts(),
+      this.wooContacts.loadBookings(),
     ]);
 
     const mainBranch = workTime
@@ -88,6 +92,7 @@ export class MysqlRestoService {
       mainBranch,
       franchiseBranch,
       wpContacts,
+      wpBookings,
     );
   }
 
@@ -97,6 +102,7 @@ export class MysqlRestoService {
     mainBranch: ReturnType<MysqlRestoService['mapHour']>[],
     franchiseBranch: ReturnType<MysqlRestoService['mapHour']>[],
     wpContacts: WpContactEntry[],
+    wpBookings: WpBookingEntry[],
   ) {
     const byTour = new Map(
       restos
@@ -140,10 +146,16 @@ export class MysqlRestoService {
               ? fallbackHours
               : [];
 
-      const restoplace =
+      const dbRestoplace: Restoplace[] =
         db && typeof db.restoplace === 'string'
           ? JSON.parse(db.restoplace)
           : db?.restoplace ?? [];
+      const restoplace = this.mergeRestoplace(
+        dbRestoplace,
+        wp.name || db?.name || wp.title,
+        isFranchise,
+        wpBookings,
+      );
 
       return {
         id,
@@ -175,6 +187,28 @@ export class MysqlRestoService {
         workHour,
       };
     });
+  }
+
+  private mergeRestoplace(
+    dbRestoplace: Restoplace[],
+    name: string,
+    isFranchise: boolean,
+    wpBookings: WpBookingEntry[],
+  ): Restoplace[] {
+    if (wpBookings.length === 0) return dbRestoplace;
+
+    const others = dbRestoplace.filter((item) => item.name !== 'default');
+    const booking = wpBookings.find(
+      (item) => this.nameKey(item.name) === this.nameKey(name),
+    );
+    if (!booking) return others;
+
+    const key =
+      booking.addressKey ||
+      dbRestoplace.find((item) => item.name === 'default')?.key ||
+      (isFranchise ? null : booking.city);
+
+    return key ? [{ key, name: 'default' }, ...others] : others;
   }
 
   private buildResto(

@@ -1,6 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { MysqlService } from '../mysql/mysql.service';
-import { domainForImg, wooContactsPageId } from 'src/shared/utils/constants';
+import {
+  domainForImg,
+  wooBookingPageId,
+  wooContactsPageId,
+} from 'src/shared/utils/constants';
 
 export type WpContactEntry = {
   title: string;
@@ -17,6 +21,12 @@ export type WpContactEntry = {
     openTime: string;
     closeTime: string;
   }[];
+};
+
+export type WpBookingEntry = {
+  name: string;
+  addressKey: string | null;
+  city: string | null;
 };
 
 type ElementorNode = {
@@ -38,6 +48,8 @@ const DAY_INDEX: Record<string, number> = {
 
 @Injectable()
 export class WooRestoContactsService {
+  private readonly logger = new Logger(WooRestoContactsService.name);
+
   constructor(private readonly mysql: MysqlService) {}
 
   async loadContacts(): Promise<WpContactEntry[]> {
@@ -52,6 +64,42 @@ export class WooRestoContactsService {
 
     const toggles = this.collectToggles(JSON.parse(elementorJson) as ElementorNode[]);
     return toggles.map((toggle) => this.mapToggle(toggle, tourBySlug));
+  }
+
+  async loadBookings(): Promise<WpBookingEntry[]> {
+    try {
+      const elementorJson = await this.loadElementorJson(wooBookingPageId);
+      if (!elementorJson) return [];
+
+      const elements = JSON.parse(elementorJson) as ElementorNode[];
+      return this.collectWidgets({ elements }, 'wd_button')
+        .map((button) => this.mapBookingButton(button))
+        .filter((entry) => entry !== null);
+    } catch (error) {
+      this.logger.error('Booking page is not readable', error);
+      return [];
+    }
+  }
+
+  private mapBookingButton(button: ElementorNode): WpBookingEntry | null {
+    const link = button.settings?.link as { url?: string } | undefined;
+    const rawUrl = (link?.url ?? '').trim();
+    if (!URL.canParse(rawUrl)) return null;
+
+    const url = new URL(rawUrl);
+    if (!/(^|\.)restoplace\.ws$/i.test(url.hostname)) return null;
+
+    const text = button.settings?.text;
+    const name = this.normalizeName(
+      this.stripHtml(typeof text === 'string' ? text : ''),
+    );
+    if (!name) return null;
+
+    return {
+      name,
+      addressKey: url.searchParams.get('address'),
+      city: url.searchParams.get('city'),
+    };
   }
 
   private async loadElementorJson(pageId: number): Promise<string | null> {
